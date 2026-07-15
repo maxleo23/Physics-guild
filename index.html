@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ultimate A/L Physics Formula Guide</title>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js" id="MathJax-script" async></script>
+<style>
+  :root{
+    --bg:#faf9f6; --ink:#1c2230; --muted:#6b7280; --line:#e4e1d8; --card:#ffffff;
+    --c1:#7c3aed; --c1-t:#f3ecfe;
+    --c2:#4f46e5; --c2-t:#eeedfd;
+    --c3:#2563eb; --c3-t:#eaf1fd;
+    --c4:#0891b2; --c4-t:#e6f6f9;
+    --c5:#059669; --c5-t:#e6f6f0;
+    --c6:#65a30d; --c6-t:#f1f7e3;
+    --c7:#d97706; --c7-t:#fdf1e0;
+    --c8:#ea580c; --c8-t:#fdece0;
+    --c9:#dc2626; --c9-t:#fce8e6;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.5; -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:Georgia,"Times New Roman",serif; margin:0;}
+
+  .spectrum{
+    height:6px; width:100%; background-size:200% 100%;
+    background-image:linear-gradient(90deg,var(--c1),var(--c2),var(--c3),var(--c4),var(--c5),var(--c6),var(--c7),var(--c8),var(--c9),var(--c1));
+    animation:spectrumShift 10s linear infinite;
+  }
+  @keyframes spectrumShift{ 0%{background-position:0% 0;} 100%{background-position:200% 0;} }
+
+  header.hero{padding:34px 24px 20px; max-width:1000px; margin:0 auto; text-align:left;
+    opacity:0; transform:translateY(14px); animation:heroIn .7s ease forwards .1s;}
+  @keyframes heroIn{ to{opacity:1; transform:translateY(0);} }
+  header.hero h1{font-size:clamp(24px,4vw,34px); letter-spacing:-0.02em;}
+  header.hero .si{font-size:15px; color:var(--muted); margin-top:4px;}
+  header.hero .meta{margin-top:14px; font-size:13px; color:var(--muted); border-left:3px solid var(--c1); padding-left:10px;}
+
+  nav.toc{
+    position:sticky; top:0; z-index:20; background:rgba(250,249,246,0.96); backdrop-filter:blur(4px);
+    border-bottom:1px solid var(--line); padding:8px 16px; overflow-x:auto; white-space:nowrap;
+  }
+  nav.toc a{
+    display:inline-flex; align-items:center; gap:6px; font-size:12.5px; text-decoration:none; color:var(--ink);
+    padding:6px 10px; border-radius:20px; margin-right:6px; border:1px solid var(--line); background:var(--card);
+    transition:background .25s ease, color .25s ease, transform .2s ease;
+  }
+  nav.toc a:hover{transform:translateY(-1px);}
+  nav.toc a.active{background:var(--ink); color:#fff; border-color:var(--ink);}
+  nav.toc a .dot{width:8px; height:8px; border-radius:50%; display:inline-block;}
+
+  main{max-width:1000px; margin:0 auto; padding:10px 20px 60px;}
+
+  section.topic{margin-top:38px; scroll-margin-top:56px;}
+  section.topic.reveal{opacity:0; transform:translateY(22px); transition:opacity .6s ease, transform .6s ease;}
+  section.topic.reveal.visible{opacity:1; transform:translateY(0);}
+
+  .topic-head{display:flex; align-items:baseline; gap:12px; border-bottom:2px solid var(--accent); padding-bottom:8px; margin-bottom:16px;}
+  .topic-head .num{
+    font-family:Georgia,serif; font-weight:700; font-size:14px; color:#fff; background:var(--accent);
+    width:28px; height:28px; border-radius:50%; display:flex; align-items:center; justify-content:center; flex:none;
+    transform:scale(.4); opacity:0; transition:transform .5s cubic-bezier(.34,1.56,.64,1), opacity .4s ease;
+  }
+  .topic.visible .topic-head .num{transform:scale(1); opacity:1;}
+  .topic-head h2{font-size:21px; color:var(--ink);}
+  .topic-head h2 small{display:block; font-family:-apple-system,sans-serif; font-weight:400; font-size:13px; color:var(--muted); margin-top:2px;}
+
+  .grid{display:grid; grid-template-columns:repeat(2,1fr); gap:14px;}
+  @media(max-width:680px){.grid{grid-template-columns:1fr;}}
+
+  .card{
+    background:var(--card); border:1px solid var(--line); border-left:3px solid var(--accent);
+    border-radius:6px; padding:14px 16px;
+    opacity:0; transform:translateY(16px);
+    transition:opacity .5s ease, transform .5s ease, box-shadow .25s ease, border-color .25s ease;
+  }
+  .topic.visible .card{opacity:1; transform:translateY(0);}
+  .grid .card:nth-child(1){transition-delay:.02s;}
+  .grid .card:nth-child(2){transition-delay:.08s;}
+  .grid .card:nth-child(3){transition-delay:.14s;}
+  .grid .card:nth-child(4){transition-delay:.20s;}
+  .grid .card:nth-child(5){transition-delay:.26s;}
+  .grid .card:nth-child(6){transition-delay:.32s;}
+  .grid .card:nth-child(7){transition-delay:.38s;}
+  .card:hover{transform:translateY(-4px); box-shadow:0 10px 24px rgba(28,34,48,.10); border-left-width:5px;}
+
+  .card h3{font-size:13.5px; text-transform:uppercase; letter-spacing:0.04em; color:var(--accent); margin-bottom:8px; font-family:-apple-system,sans-serif; font-weight:700;}
+  .f{font-size:16px; margin:6px 0;}
+  .vars{font-size:12px; color:var(--muted); margin-top:2px; line-height:1.55;}
+  .note{font-size:12.5px; color:var(--muted); margin-top:6px; font-style:italic;}
+  .subhead{font-size:12px; font-weight:700; color:var(--ink); margin:10px 0 4px; text-transform:uppercase; letter-spacing:.03em; opacity:.7;}
+  table.mini{border-collapse:collapse; width:100%; font-size:12.5px; margin-top:6px;}
+  table.mini th, table.mini td{border:1px solid var(--line); padding:3px 6px; text-align:center;}
+  table.mini th{background:var(--tint); font-weight:700;}
+
+  .ex-toggle{
+    margin-top:11px; background:none; border:1px solid var(--accent); color:var(--accent); font-size:11.5px;
+    padding:4px 11px; border-radius:14px; cursor:pointer; display:inline-flex; align-items:center; gap:5px;
+    transition:background .2s ease, color .2s ease; font-family:inherit;
+  }
+  .ex-toggle:hover{background:var(--accent); color:#fff;}
+  .ex-toggle .chev{display:inline-block; transition:transform .3s ease; font-size:9px;}
+  .ex-toggle.open .chev{transform:rotate(180deg);}
+  .ex-content{max-height:0; overflow:hidden; transition:max-height .35s ease;}
+  .ex-inner{margin-top:8px; padding:9px 11px; font-size:12.5px; line-height:1.55; background:var(--tint); border-radius:5px; border:1px dashed var(--accent);}
+  .ex-inner b{color:var(--accent);}
+
+  footer{max-width:1000px; margin:20px auto 60px; padding:16px 20px; border-top:1px solid var(--line); font-size:12.5px; color:var(--muted);}
+
+  .fab-row{position:fixed; bottom:18px; right:18px; z-index:30; display:flex; flex-direction:column; gap:8px; align-items:flex-end;}
+  .fab{
+    background:var(--ink); color:#fff; border:none; padding:10px 16px; border-radius:24px; font-size:13px;
+    cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,.2); transition:transform .2s ease, background .2s ease;
+    font-family:inherit;
+  }
+  .fab:hover{transform:translateY(-2px);}
+  .fab.secondary{background:#fff; color:var(--ink); border:1px solid var(--line);}
+
+  @media(prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .spectrum{animation:none;}
+    header.hero{animation:none; opacity:1; transform:none;}
+    section.topic.reveal, .card, .topic-head .num{transition:none !important; opacity:1 !important; transform:none !important;}
+  }
+  @media print{
+    nav.toc, .fab-row{display:none;}
+    .card, section.topic{opacity:1 !important; transform:none !important; break-inside:avoid;}
+    .ex-content{max-height:none !important;}
+    section.topic{break-inside:avoid-page;}
+  }
+</style>
+</head>
+<body>
+
+<div class="spectrum"></div>
+<header class="hero">
+  <h1>Ultimate A/L Physics Formula Guide</h1>
+  <div class="si">භෞතික විද්‍යාව — ඉක්මන් සූත්‍ර මාර්ගෝපදේශය (Math Stream, Sri Lanka A/L)</div>
+  <div class="meta">Compiled from your revision sheets — formulas + variable keys for fast recall, with a tappable worked example under each card so you can see how the formula is actually used.</div>
+</header>
+
+<nav class="toc">
+  <a href="#sec1"><span class="dot" style="background:var(--c1)"></span>01 Current Electricity</a>
+  <a href="#sec2"><span class="dot" style="background:var(--c2)"></span>02 Properties of Matter</a>
+  <a href="#sec3"><span class="dot" style="background:var(--c3)"></span>03 Fields</a>
+  <a href="#sec4"><span class="dot" style="background:var(--c4)"></span>04 Measurements &amp; Waves</a>
+  <a href="#sec5"><span class="dot" style="background:var(--c5)"></span>05 Electronics</a>
+  <a href="#sec6"><span class="dot" style="background:var(--c6)"></span>06 Kinetic Theory of Gases</a>
+  <a href="#sec7"><span class="dot" style="background:var(--c7)"></span>07 Wave Properties &amp; Heat</a>
+  <a href="#sec8"><span class="dot" style="background:var(--c8)"></span>08 Mechanics</a>
+  <a href="#sec9"><span class="dot" style="background:var(--c9)"></span>09 Rotation &amp; Fluids</a>
+</nav>
+
+<main>
+
+<!-- 1 CURRENT ELECTRICITY -->
+<section id="sec1" class="topic reveal" style="--accent:var(--c1); --tint:var(--c1-t)">
+  <div class="topic-head"><span class="num">01</span><h2>ධාරා විද්‍යුතය <small>Current Electricity</small></h2></div>
+  <div class="grid">
+    <div class="card">
+      <h3>Current &amp; Ohm's Law</h3>
+      <div class="f">\(I=\dfrac{Q}{t}\)</div>
+      <div class="f">\(v=\dfrac{I}{nAe}\) — drift velocity</div>
+      <div class="f">\(V=IR \quad R=\dfrac{\rho l}{A}\)</div>
+      <div class="vars">I–current, Q–charge, n–free e⁻ density, A–area, e–electron charge, ρ–resistivity, l–length</div>
+      <button class="ex-toggle" onclick="toggleEx(this)">Example <span class="chev">▾</span></button>
+      <div class="ex-content"><div class="ex-inner"><b>Charge:</b> 2A flows for 5s → Q = It = 10 C.<br><b>Resistance:</b> copper wire, ρ=1.7×10⁻⁸ Ωm, l=2m, A=1×10⁻⁶ m² → R = 0.034 Ω.</div></div>
+    </div>
+    <div class="card">
+      <h3>Series &amp; Parallel</h3>
+      <div class="f">Series: \(R=R_1+R_2+\dots\)</div>
+      <div class="f">Parallel: \(\dfrac{1}{R}=\dfrac{1}{R_1}+\dfrac{1}{R_2}+\dots\)</div>
+      <div class="subhead">Kirchhoff's Laws</div>
+      <div class="f">\(\Sigma I = 0\) (junction) &nbsp; \(\Sigma E = \Sigma IR\) (loop)</div>
+      <button class="ex-toggle" onclick="toggleEx(this)">Example <span class="chev">▾</span></button>
+      <div class="ex-content"><div class="ex-inner">R₁=2Ω, R₂=4Ω → <b>series</b> R=6Ω; <b>parallel</b> 1/R=1/2+1/4=3/4 → R=1.33Ω.</div></div>
+    </div>
+    <div class="card">
+      <h3>EMF, Terminal Voltage &amp; Energy</h3>
+      <div class="f">Discharging: \(V=E-Ir\) &nbsp; Charging: \(V=E+Ir\)</div>
+      <div class="f">\(E_{elec}=VIt=I^2Rt=\dfrac{V^2}{R}t\)</div>
+      <div class="f">\(P=VI=I^2R=\dfrac{V^2}{R}\)</div>
+      <div class="vars">E–emf, r–internal resistance, R–external (load) resistance</div>
+      <button class="ex-toggle" onclick="toggleEx(this)">Example <span class="chev">▾</span></button>
+      <div class="ex-content"><div class="ex-inner">Cell E=6V, r=0.5Ω, I=2A → V = 6 − 2(0.5) = <b>5V</b>; P = VI = <b>10W</b>.</div></div>
+    </div>
+    <div class="card">
+      <h3>Efficiency &amp; Max Power Transfer</h3>
+      <div class="f">\(\eta=\dfrac{R}{R+r}\times100=\dfrac{V}{E}\times100\)</div>
+      <div class="f">\(P=\dfrac{E^2R}{(R+r)^2}\)</div>
+      <div class="f">\(P_{max}=\dfrac{E^2}{4r}\) when \(R=r\)</div>
+      <button class="ex-toggle" onclick="toggleEx(this)">Example <span class="chev">▾</span></button>
+      <div class="ex-content"><div class="ex-inner">E=12V, r=2Ω, matched load R=r=2Ω → η=<b>50%</b>; P_max = E²/4r = <b>18W</b>.</div></div>
+    </div>
+    <div class="card">
+      <h3>Wheatstone Bridge &amp; Metre Bridge</h3>
+      <div class="f">Balance condition: \(\dfrac{R_1}{R_2}=\dfrac{R_3}{R_4}\)</div>
+      <div class="f">Metre bridge / potentiometer: \(R_1:R_2=l:(100-l)\)</div>
+      <div class="note">Used to find unknown resistance via a null (zero-deflection) point.</div>
+      <button class="ex-toggle" onclick="toggleEx(this)">Example <span class="chev">▾</span></button>
+      <div class="ex-content"><div class="ex-inner">Balance (null) point found at l=40cm → R₁:R₂ = 40:60 = <b>2:3</b>.</div></div>
+    </div>
+    <div class="card">
+      <h3>Galvanometer Conversion</h3>
+      <div class="f">Shunt: \(S=\dfrac{I_gG}{I-I_g}\)</div>
+      <div class="note">Shunt (low R, parallel) → ammeter. Series (high R) → voltmeter. Lower Ig = more sensitive.</div>
+      <button class="ex-toggle" onclick="toggleEx(this)">Example <span class="chev">▾</span></button>
+      <div class="ex-content"><div class="ex-inner">Galvanometer Ig=1mA, G=100Ω, needs to read up to 1A → S = (0.001×100)/(1−0.001) ≈ <b>0.1Ω</b> shunt.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 PROPERTIES OF MATTER -->
+<section id="sec2" class="topic reveal" style="--accent:var(--c2); --tint:var(--c2-t)">
+  <div class="topic-head"><span class="num">02</span><h2>පදාර්ථයේ ගුණ <small>Properties of Matter</small></h2></div>
+  <div class="grid">
+    <div class="card">
+      <h3>Thermodynamics — First Law</h3>
+      <div class="f">\(\Delta Q=\Delta u+\Delta W\)</div>
+      <table class="mini">
+        <tr><th>Process</th><th>Condition</th><th>Result</th></tr>
+        <tr><td>Isothermal</td><td>\(\Delta u=0\)</td><td>\(\Delta Q=\Delta W\)</td></tr>
+        <tr><td>Adiabatic</td><td>\(\Delta Q=0\)</td><td>\(\Delta W=-\Delta u\)</td></tr>
+        <tr><td>Isochoric</td><td>\(\Delta W=0\)</td><td>\(\Delta Q=\Delta u\)</td></tr>
+        <tr><td>Isobaric</td><td>const. P</td><td>\(\Delta Q=\Delta u+P\Delta V\)</td></tr>
+      </table>
+      <div class="note">Work done = area under a P–V graph.</div>
+      <button class="ex-toggle" onclick="toggleEx(this)">Example <span class="chev">▾</span></button>
+      <div class="ex-content"><div class="ex-inner">Gas absorbs ΔQ=500J, does ΔW=200J on surroundings → Δu = 500−200 = <b>300J</b> (internal energy rises).</div></div>
+    </div>
+    <div class="card">
+      <h3>Thermal Conduction</h3>
+      <div class="f">\(\dfrac{Q}{t}=\dfrac{kA(\theta_1-\theta_2)}{l}\)</div>
+      <div class="vars">k–thermal conductivity, A–cross-section area, l–length, θ₁−θ₂–temp. difference</div>
+      <button class="ex-toggle" onclick="toggleEx(this)">Example <span class="chev">▾</span></button>
+      <div class="ex-content"><div class="ex-inner">Metal rod k=400 W/mK, A=0.01m², Δθ=50K, l=2m → Q/t = 400×0.01×50/2 = <b>100W</b>.</div></div>
+    </div>
+    <div class="card">
+      <h3>Elasticity</h3>
+      <div class="f">\(\dfrac{F}{A}\propto\dfrac{e}{l} \quad Y=\dfrac{F/A}{e/l}\)</div>
+      <div class="f">Elastic PE \(=\tfrac12 Fe=\tfrac12(\text{stress})(\text{strain})(\text{volume})\)</div>
+      <div class="note">Stress–strain graph: A–proportional limit, B–elastic limit, C–yield point, D–breaking point.</div>
+      <button class="ex-toggle" onclick="toggleEx(this)">Example <span class="chev">▾</span></button>
+      <div class="ex-content"><div class="ex-inner">Wire F=50N, A=2×10⁻⁶m², e=1mm, l=1m → stress=2.5×10⁷Pa, strain=0.001 → Y = <b>2.5×10¹⁰ Pa</b>.</div></div>
+    </div>
+    <div class="card">
+      <h3>Surface Tension</h3>
+      <div class="f">Bubble (2 surfaces): \(\Delta P=\dfrac{4T}{r}\)</div>
+      <div class="f">Droplet (1 surface): \(\Delta P=\dfrac{2T}{r}\)</div>
+      <div class="f">Surface energy: \(E=T\Delta A\)</div>
+      <div class="f">Capillary rise: \(h=\dfrac{2T\cos\theta}{r\rho g}\)</div>
+      <button class="ex-toggle" onclick="toggleEx(this)">Example <span class="chev">▾</span></button>
+      <div class="ex-content"><div class="ex-inner">Soap bubble r=1cm, T=0.03N/m → ΔP = 4T/r = <b>12 Pa</b> excess pressure inside.</div></div>
+    </div>
+    <div class="card">
+      <h3>Viscosity</h3>
+      <div class="f">Newton's law: \(\dfrac{F}{A}=\eta\dfrac{v}{d}\)</div>
+      <div class="f">Stokes' Law: \(F=6\pi\eta av\)</div>
+      <div class="f">Terminal velocity: \(v_T=\dfrac{2r^2(d_1-d_2)g}{9\eta}\)</div>
+      <div class="vars">d₁–density of sphere, d₂–density of fluid, a/r–sphere radius, η–viscosity coefficient</div>
+      <button class="ex-toggle" onclick="toggleEx(this)">Example <span class="chev">▾</span></button>
+      <div class="ex-content"><div class="ex-inner">Steel ball r=1mm in oil (η=0.9 Pa·s, d₁=7800, d₂=900 kg/m³) → v_T ≈ <b>0.017 m/s</b>.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 FIELDS -->
+<section id="sec3" class="topic reveal" style="--accent:var(--c3); --tint:var(--c3-t)">
+  <div class="topic-head"><span class="num">03</span><h2>ක්ෂේත්‍ර <small>Fields</small></h2></div>
+  <div class="grid">
+    <div class="card">
+      <h3>Gravitational vs Electric Field</h3>
+      <table class="mini">
+        <tr><th></th><th>Gravitational</th><th>Electric</th></tr>
+        <tr><td>Field strength</td><td>\(g=\dfrac{GM}{r^2}\)</td><td>\(E=\dfrac{1}{4\pi\varepsilon_0}\dfrac{Q}{r^2}\)</td></tr>
+        <tr><td>Force</td><td>\(F=mg\)</td><td>\(F=qE\)</td></tr>
+        <tr><td>Work</td><td>\(W=m\Delta V\)</td><td>\(W=q\Delta V\)</td></tr>
+      </table>
+      <div class="note">Gravitational field lines always point inward (attractive). Electric field lines point away from +Q, into −Q.</div>
+      <button class="ex-toggle" onclick="toggleEx(this)">Example <span class="chev">▾</span></button>
+      <div class="ex-content"><div class="ex-inner">Earth: M=5.97×10²⁴kg, r=6.4×10⁶m → g≈<b>9.8 m/s²</b>. Charge Q=2μC at r=0.1m → E≈<b>1.8×10⁶ N/C</b>.</div></div>
+    </div>
+    <div class="card">
+      <h3>Coulomb's Law &amp; Gauss's Law</h3>
+      <div class="f">\(F=\dfrac{1}{4\pi\varepsilon_0}\dfrac{q_1q_2}{r^2}\)</div>
+      <div class="f">\(\phi=\dfrac{\Sigma Q}{\varepsilon_0}\)</div>
+      <div class="note">Field inside a uniformly charged hollow sphere / shell = 0.</div>
+      <button class="ex-toggle" onclick="toggleEx(this)">Example <span class="chev">▾</span></button>
+      <div class="ex-content"><div class="ex-inner">q₁=q₂=1μC, r=0.1m → F = kq₁q₂/r² = <b>0.9 N</b> (k=9×10⁹).</div></div>
+    </div>
+    <div class="card">
+      <h3>Capacitance</h3>
+      <div class="f">\(C=\dfrac{\varepsilon A}{d} \quad C=\dfrac{Q}{V}\)</div>
+      <div class="f">Series: \(\dfrac{1}{C}=\dfrac{1}{C_1}+\dfrac{1}{C_2}\)</div>
+      <div class="f">Parallel: \(C=C_1+C_2\)</div>
+      <button class="ex-toggle" onclick="toggleEx(this)">Example <span class="chev">▾</span></button>
+      <div class="ex-content"><div class="ex-inner">Parallel plate: A=0.02m², d=1mm → C≈<b>0.177nF</b>; charged to 10V → Q=CV≈<b>1.77nC</b>.</div></div>
+    </div>
+    <div class="card">
+      <h3>Magnetic Fields</h3>
+      <div class="f">Biot–Savart: \(dB=\dfrac{\mu_0}{4\pi}\dfrac{I\,dl\sin\theta}{r^2}\)</div>
+      <div class="f">Long straight wire: \(B=\dfrac{\mu_0}{4\pi}\dfrac{2I}{r}\)</div>
+      <div class="f">Centre of circular coil: \(B=\dfrac{\mu_0}{4\pi}\dfrac{2\pi I}{r}\)</div>
+      <button class="ex-toggle" onclick="toggleEx(this)">Example <span class="chev">▾</span></button>
+      <div class="ex-content"><div class="ex-inner">Straight wire I=5A at r=0.02m → B = μ₀I/2πr ≈ <b>5×10⁻⁵ T</b> (50μT).</div></div>
+    </div>
+    <div class="card">
+      <h3>Force &amp; Induced EMF</h3>
+      <div class="f">\(F=BIl\) — Fleming's <b>Left</b>-Hand Rule (motor effect)</div>
+      <div class="f">\(E=Blv\) — Fleming's <b>Right</b>-Hand Rule (generator effect)</div>
+      <div class="note">Left = force on current (motor); Right = emf from motion (generator).</div>
+      <button class="ex-toggle" onclick="toggleEx(this)">Example <span class="chev">▾</span></button>
+      <div class="ex-content"><div class="ex-inner">Wire l=0.5m, I=3A, B=0.2T ⊥ → F=BIl=<b>0.3N</b>. Same rod moving v=2m/s in same field → E=Blv=<b>0.2V</b>.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 MEASUREMENTS & WAVES BASICS -->
+<section id="sec4" class="topic reveal" style="--accent:var(--c4); --tint:var(--c4-t)">
+  <div class="topic-head"><span class="num">04</span><h2>මිනුම් <small>Measurements &amp; Wave Basics</small></h2></div>
+  <div class="grid">
+    <div class="card">
+      <h3>Base Quantities &amp; SI Units</h3>
+      <table class="mini">
+        <tr><th>Quantity</th><th>Unit</th><th>Symbol</th></tr>
+        <tr><td>Length</td><td>metre</td><td>m (L)</td></tr>
+        <tr><td>Mass</td><td>kilogram</td><td>kg (M)</td></tr>
+        <tr><td>Time</td><td>second</td><td>s (T)</td></tr>
+        <tr><td>Temperature</td><td>kelvin</td><td>K</td></tr>
+        <tr><td>Amount</td><td>mole</td><td>mol</td></tr>
+        <tr><td>Luminous int.</td><td>candela</td><td>cd</td></tr>
+        <tr><td>Current</td><td>ampere</td><td>A</td></tr>
+      </table>
+      <button class="ex-toggle" onclick="toggleEx(this)">Example <span class="chev">▾</span></button>
+      <div class="ex-content"><div class="ex-inner">Derived units from base ones: speed (m/s) = LT⁻¹, force (N) = MLT⁻².</div></div>
+    </div>
+    <div class="card">
+      <h3>Vernier Caliper &amp; Micrometer</h3>
+      <div class="f">Reading \(=\) MSR \(+\) (coincidence \(\times\) least count)</div>
+      <div class="note">Zero error: <b>positive</b> → subtract from reading; <b>negative</b> → add to reading.</div>
+      <button class="ex-toggle" onclick="toggleEx(this)">Example <span class="chev">▾</span></button>
+      <div class="ex-content"><div class="ex-inner">MSR=1.2cm, 4th VSD coincides, LC=0.01cm → reading = 1.2 + 0.04 = <b>1.24cm</b>.</div></div>
+    </div>
+    <div class="card">
+      <h3>Errors</h3>
+      <div class="f">Relative error \(=\dfrac{\text{absolute error}}{\text{measured value}}\)</div>
+      <div class="f">Percentage error \(=\) relative error \(\times100\)</div>
+      <button class="ex-toggle" onclick="toggleEx(this)">Example <span class="chev">▾</span></button>
+      <div class="ex-content"><div class="ex-inner">Average of readings = 2.00cm, one reading = 2.03cm → absolute error=0.03cm → % error ≈ <b>1.5%</b>.</div></div>
+    </div>
+    <div class="card">
+      <h3>Wave Classification</h3>
+      <div class="note">
+        <b>Mechanical</b> (needs medium) vs <b>Electromagnetic</b> (no medium).<br>
+        <b>Transverse</b> (⊥ vibration) vs <b>Longitudinal</b> (∥ vibration).<br>
+        <b>Progressive</b> (carries energy) vs <b>Stationary</b> (no net transfer).
+      </div>
+      <div class="f">Mechanical wave energy \(\propto A^2\) &nbsp; Photon energy \(E=hf\)</div>
+      <button class="ex-toggle" onclick="toggleEx(this)">Example <span class="chev">▾</span></button>
+      <div class="ex-content"><div class="ex-inner">Violet light f≈7.5×10¹⁴Hz → E=hf≈<b>4.97×10⁻¹⁹ J</b> per photon (h=6.63×10⁻³⁴Js).</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 ELECTRONICS -->
+<section id="sec5" class="topic reveal" style="--accent:var(--c5); --tint:var(--c5-t)">
+  <div class="topic-head"><span class="num">05</span><h2>ඉලෙක්ට්‍රොනික විද්‍යාව <small>Electronics</small></h2></div>
+  <div class="grid">
+    <div class="card">
+      <h3>Semiconductors &amp; Diodes</h3>
+      <div class="note">p-type: group III dopant, holes = majority carriers.<br>n-type: group V dopant, electrons = majority carriers.<br>Diode conducts once forward voltage exceeds the threshold.</div>
+      <button class="ex-toggle" onclick="toggleEx(this)">Example <span class="chev">▾</span></button>
+      <div class="ex-content"><div class="ex-inner">Si diode: conducts once V_forward &gt; <b>0.7V</b>; below that, negligible current — this is how a rectifier only lets current through in one half-cycle.</div></div>
+    </div>
+    <div class="card">
+      <h3>Op-Amp</h3>
+      <div class="f">\(V_0=A\big[(V_+)_{in}-(V_-)_{in}\big]\)</div>
+      <div class="f">Inverting: \(\dfrac{V_0}{V_i}=-\dfrac{R_f}{R_1}\)</div>
+      <div class="f">Non-inverting: \(\dfrac{V_0}{V_i}=1+\dfrac{R_f}{R_1}\)</div>
+      <button class="ex-toggle" onclick="toggleEx(this)">Example <span class="chev">▾</span></button>
+      <div class="ex-content"><div class="ex-inner">Inverting amp: Rf=10kΩ, R1=1kΩ, Vi=0.5V → V0 = −(10/1)×0.5 = <b>−5V</b>.</div></div>
+    </div>
+    <div class="card">
+      <h3>Logic Gates</h3>
+      <table class="mini">
+        <tr><th>Gate</th><th>Expression</th></tr>
+        <tr><td>NOT</td><td>\(C=\overline{A}\)</td></tr>
+        <tr><td>OR</td><td>\(C=A+B\)</td></tr>
+        <tr><td>AND</td><td>\(C=A\cdot B\)</td></tr>
+        <tr><td>NOR</td><td>\(C=\overline{A+B}\)</td></tr>
+        <tr><td>NAND</td><td>\(C=\overline{A\cdot B}\)</td></tr>
+        <tr><td>ExOR</td><td>\(C=A\oplus B\)</td></tr>
+        <tr><td>ExNOR</td><td>\(C=\overline{A\oplus B}\)</td></tr>
+      </table>
+      <button class="ex-toggle" onclick="toggleEx(this)">Example <span class="chev">▾</span></button>
+      <div class="ex-content"><div class="ex-inner">AND gate used as a safety interlock: output=1 (machine runs) only if guard-closed=1 <b>AND</b> start-button=1.</div></div>
+    </div>
+    <div class="card">
+      <h3>Transistor (BJT)</h3>
+      <div class="f">\(I_E=I_C+I_B \quad I_E\gg I_B\)</div>
+      <div class="f">Common emitter: \(V_{CE}=V_{CB}+V_{BE}\)</div>
+      <div class="f">\(\alpha=\dfrac{I_C}{I_E}\ (<1) \quad \beta=\dfrac{I_C}{I_B}\ (\gg1)\)</div>
+      <div class="note">Regions: cutoff (OFF), active (linear amplification), saturation (fully ON).</div>
+      <button class="ex-toggle" onclick="toggleEx(this)">Example <span class="chev">▾</span></button>
+      <div class="ex-content"><div class="ex-inner">IB=20μA, β=100 → IC=β×IB=<b>2mA</b>; IE=IC+IB=<b>2.02mA</b>.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 KINETIC THEORY OF GASES -->
+<section id="sec6" class="topic reveal" style="--accent:var(--c6); --tint:var(--c6-t)">
+  <div class="topic-head"><span class="num">06</span><h2>වායු ගතික න්‍යාය <small>Kinetic Theory of Gases &amp; Vapour</small></h2></div>
+  <div class="grid">
+    <div class="card">
+      <h3>Gas Laws</h3>
+      <div class="f">Boyle's (const T): \(PV=\text{const}\)</div>
+      <div class="f">Charles's (const P): \(\dfrac{V}{T}=\text{const}\)</div>
+      <div class="f">Gay-Lussac's (const V): \(\dfrac{P}{T}=\text{const}\)</div>
+      <div class="f">Combined: \(\dfrac{PV}{T}=\text{const} \quad\) Ideal gas: \(PV=nRT\)</div>
+      <button class="ex-toggle" onclick="toggleEx(this)">Example <span class="chev">▾</span></button>
+      <div class="ex-content"><div class="ex-inner">Boyle's law: P₁=1atm, V₁=2L compressed to V₂=1L at const T → P₂=<b>2atm</b>.</div></div>
+    </div>
+    <div class="card">
+      <h3>Kinetic Theory Equation</h3>
+      <div class="f">\(PV=\tfrac13 mN\overline{c^2} \quad nRT=\tfrac13 Nm\overline{c^2}\)</div>
+      <div class="f">\(P=\tfrac13\rho\overline{c^2}\)</div>
+      <div class="note">Mean KE/mole \(=\tfrac32RT\); per molecule \(=\tfrac32kT\).</div>
+      <button class="ex-toggle" onclick="toggleEx(this)">Example <span class="chev">▾</span></button>
+      <div class="ex-content"><div class="ex-inner">1 mole of gas at 300K → mean KE = 3/2 × 8.31 × 300 ≈ <b>3740 J</b>.</div></div>
+    </div>
+    <div class="card">
+      <h3>Newton's Law of Cooling</h3>
+      <div class="f">\(\dfrac{Q}{t}=kA(\theta-\theta_0)\)</div>
+      <div class="note">θ–body temp., θ₀–surrounding temp.; only valid for small temperature excess.</div>
+      <button class="ex-toggle" onclick="toggleEx(this)">Example <span class="chev">▾</span></button>
+      <div class="ex-content"><div class="ex-inner">Coffee 20°C above room temperature cools faster than the same coffee only 5°C above — rate is proportional to the excess, not constant.</div></div>
+    </div>
+    <div class="card">
+      <h3>Vapour &amp; Humidity</h3>
+      <div class="f">\(RH=\dfrac{\text{actual vapour density}}{\text{saturated vapour density}}\times100\)</div>
+      <div class="note">Saturated vapour pressure depends only on temperature, not volume.</div>
+      <button class="ex-toggle" onclick="toggleEx(this)">Example <span class="chev">▾</span></button>
+      <div class="ex-content"><div class="ex-inner">Actual vapour density=12 g/m³, saturated=15 g/m³ → RH = 12/15×100 = <b>80%</b>.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 WAVE PROPERTIES & THERMAL -->
+<section id="sec7" class="topic reveal" style="--accent:var(--c7); --tint:var(--c7-t)">
+  <div class="topic-head"><span class="num">07</span><h2>තරංග ගුණ / තාපය <small>Wave Properties &amp; Thermal Physics</small></h2></div>
+  <div class="grid">
+    <div class="card">
+      <h3>Wave Equation &amp; Sound Level</h3>
+      <div class="f">\(v=f\lambda\)</div>
+      <div class="f">\(\beta(\text{dB})=10\log_{10}\dfrac{I}{I_0}, \; I_0=10^{-12}\,\text{W/m}^2\)</div>
+      <button class="ex-toggle" onclick="toggleEx(this)">Example <span class="chev">▾</span></button>
+      <div class="ex-content"><div class="ex-inner">Intensity I=10⁻⁶ W/m² → β=10log(10⁻⁶/10⁻¹²)=<b>60 dB</b> (normal conversation level).</div></div>
+    </div>
+    <div class="card">
+      <h3>Doppler Effect</h3>
+      <div class="f">Source → observer: \(f'=f\dfrac{v}{v-u_s}\)</div>
+      <div class="f">Source ← observer: \(f'=f\dfrac{v}{v+u_s}\)</div>
+      <div class="f">Observer → source: \(f'=f\dfrac{v+u_0}{v}\)</div>
+      <div class="f">Observer ← source: \(f'=f\dfrac{v-u_0}{v}\)</div>
+      <button class="ex-toggle" onclick="toggleEx(this)">Example <span class="chev">▾</span></button>
+      <div class="ex-content"><div class="ex-inner">Ambulance siren f=600Hz, approaching at 20m/s (v_sound=340m/s) → f' = 600×340/(340−20) ≈ <b>637.5 Hz</b> — pitch rises as it approaches.</div></div>
+    </div>
+    <div class="card">
+      <h3>Standing Waves</h3>
+      <div class="f">String (both ends fixed): \(l=\dfrac{n\lambda}{2}\)</div>
+      <div class="f">Pipe closed one end: \(l=\dfrac{(2n-1)\lambda}{4}\) (odd harmonics)</div>
+      <div class="f">Pipe open both ends: \(l=\dfrac{n\lambda}{2}\)</div>
+      <button class="ex-toggle" onclick="toggleEx(this)">Example <span class="chev">▾</span></button>
+      <div class="ex-content"><div class="ex-inner">Guitar string l=0.65m in fundamental mode (n=1) → λ=2l=<b>1.3m</b>.</div></div>
+    </div>
+    <div class="card">
+      <h3>Thermal Expansion</h3>
+      <div class="f">Linear: \(l_2=l_1(1+\alpha\Delta\theta)\)</div>
+      <div class="f">Area: \(A_2=A_1(1+\beta\Delta\theta), \; \beta=2\alpha\)</div>
+      <div class="f">Volume: \(V_2=V_1(1+\gamma\Delta\theta), \; \gamma=3\alpha\)</div>
+      <button class="ex-toggle" onclick="toggleEx(this)">Example <span class="chev">▾</span></button>
+      <div class="ex-content"><div class="ex-inner">Steel rod l=2m, α=12×10⁻⁶/K, heated by 50K → Δl = l·α·Δθ = <b>1.2mm</b> expansion.</div></div>
+    </div>
+    <div class="card">
+      <h3>Thermometry &amp; Calibration</h3>
+      <div class="f">\(\dfrac{\theta-\theta_L}{\theta_H-\theta_L}=\dfrac{X-X_L}{X_H-X_L}\)</div>
+      <div class="note">Thermometric properties: resistance, length, pressure, emf.</div>
+      <button class="ex-toggle" onclick="toggleEx(this)">Example <span class="chev">▾</span></button>
+      <div class="ex-content"><div class="ex-inner">Resistance thermometer: R at 0°C=10Ω, at 100°C=15.5Ω, current reading R=12Ω → θ ≈ <b>36.4°C</b>.</div></div>
+    </div>
+    <div class="card">
+      <h3>Heat Capacity</h3>
+      <div class="f">Calorimetry: \(m_1c_1\Delta\theta_1=m_2c_2\Delta\theta_2\)</div>
+      <div class="f">Latent heat: \(Q=mL\)</div>
+      <button class="ex-toggle" onclick="toggleEx(this)">Example <span class="chev">▾</span></button>
+      <div class="ex-content"><div class="ex-inner">50g water at 80°C mixed with 100g water at 20°C → set m₁c₁Δθ₁=m₂c₂Δθ₂ (c cancels) to solve for the final temperature.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 MECHANICS -->
+<section id="sec8" class="topic reveal" style="--accent:var(--c8); --tint:var(--c8-t)">
+  <div class="topic-head"><span class="num">08</span><h2>යාන්ත්‍ර විද්‍යාව <small>Mechanics — Statics &amp; Dynamics</small></h2></div>
+  <div class="grid">
+    <div class="card">
+      <h3>Moments &amp; Force Resolution</h3>
+      <div class="f">Moment \(=F\times d\) (⊥ distance to pivot)</div>
+      <div class="f">Components: \(F\cos\theta\) (horiz.), \(F\sin\theta\) (vert.)</div>
+      <div class="note">Memorize sin/cos of 30°, 45°, 60° — they come up constantly.</div>
+      <button class="ex-toggle" onclick="toggleEx(this)">Example <span class="chev">▾</span></button>
+      <div class="ex-content"><div class="ex-inner">50N applied perpendicular at the end of a 0.4m spanner → moment = 50×0.4 = <b>20 N·m</b>.</div></div>
+    </div>
+    <div class="card">
+      <h3>Force Equilibrium Rules</h3>
+      <div class="note"><b>Triangle law:</b> 3 concurrent forces in equilibrium ⇒ closed triangle taken in order.<br><b>Parallelogram law:</b> resultant = diagonal from the common point.<br><b>Lami's theorem:</b> \(\dfrac{F_1}{\sin\theta_1}=\dfrac{F_2}{\sin\theta_2}=\dfrac{F_3}{\sin\theta_3}\)</div>
+      <button class="ex-toggle" onclick="toggleEx(this)">Example <span class="chev">▾</span></button>
+      <div class="ex-content"><div class="ex-inner">A lamp held by 3 wires spread 120° apart, symmetric → by Lami's theorem, all three tensions are <b>equal</b>.</div></div>
+    </div>
+    <div class="card">
+      <h3>Newton's Laws</h3>
+      <div class="note">1st: no net force ⇒ no change in velocity.<br>2nd: \(F=ma=\dfrac{mv-mu}{t}\).<br>3rd: action = −reaction.</div>
+      <button class="ex-toggle" onclick="toggleEx(this)">Example <span class="chev">▾</span></button>
+      <div class="ex-content"><div class="ex-inner">1000kg car, 0 → 20m/s in 10s → a=2m/s² → F=ma=<b>2000N</b>.</div></div>
+    </div>
+    <div class="card">
+      <h3>Friction</h3>
+      <div class="f">\(F=\mu R\)</div>
+      <div class="vars">μ–coefficient of friction, R–normal reaction. Limiting friction ≥ kinetic friction.</div>
+      <button class="ex-toggle" onclick="toggleEx(this)">Example <span class="chev">▾</span></button>
+      <div class="ex-content"><div class="ex-inner">Block, weight=50N, μ=0.4 → limiting friction = μR = 0.4×50 = <b>20N</b> before it starts to slide.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 EQUILIBRIUM, ROTATION, FLUIDS -->
+<section id="sec9" class="topic reveal" style="--accent:var(--c9); --tint:var(--c9-t)">
+  <div class="topic-head"><span class="num">09</span><h2>චක්‍රීය චලිතය / තරලගති විද්‍යාව <small>Equilibrium, Rotation &amp; Fluids</small></h2></div>
+  <div class="grid">
+    <div class="card">
+      <h3>Equilibrium Conditions</h3>
+      <div class="f">\(\Sigma F=0\) (translational) &nbsp; \(\Sigma\tau=0\) (rotational)</div>
+      <button class="ex-toggle" onclick="toggleEx(this)">Example <span class="chev">▾</span></button>
+      <div class="ex-content"><div class="ex-inner">Seesaw: 40kg child sits 1.5m from the pivot → a 60kg child must sit at x, where 40×1.5=60×x → x=<b>1m</b>.</div></div>
+    </div>
+    <div class="card">
+      <h3>Linear vs Angular Motion</h3>
+      <table class="mini">
+        <tr><th>Linear</th><th>Angular</th></tr>
+        <tr><td>\(v=u+at\)</td><td>\(\omega_2=\omega_1+\alpha t\)</td></tr>
+        <tr><td>\(s=ut+\tfrac12at^2\)</td><td>\(\theta=\omega_1t+\tfrac12\alpha t^2\)</td></tr>
+        <tr><td>\(v^2=u^2+2as\)</td><td>\(\omega_2^2=\omega_1^2+2\alpha\theta\)</td></tr>
+        <tr><td>\(s=\tfrac{(u+v)}{2}t\)</td><td>\(\theta=\tfrac{(\omega_1+\omega_2)}{2}t\)</td></tr>
+      </table>
+      <button class="ex-toggle" onclick="toggleEx(this)">Example <span class="chev">▾</span></button>
+      <div class="ex-content"><div class="ex-inner">Wheel from rest, α=2 rad/s² for 5s → ω = ω₁+αt = 0+2×5 = <b>10 rad/s</b>.</div></div>
+    </div>
+    <div class="card">
+      <h3>Work, Energy, Power &amp; Momentum</h3>
+      <table class="mini">
+        <tr><th></th><th>Linear</th><th>Rotational</th></tr>
+        <tr><td>Work</td><td>\(Fd\)</td><td>\(\tau\theta\)</td></tr>
+        <tr><td>K.E.</td><td>\(\tfrac12mv^2\)</td><td>\(\tfrac12I\omega^2\)</td></tr>
+        <tr><td>Power</td><td>\(Fv\)</td><td>\(\tau\omega\)</td></tr>
+        <tr><td>Momentum</td><td>\(mv\)</td><td>\(I\omega\)</td></tr>
+      </table>
+      <button class="ex-toggle" onclick="toggleEx(this)">Example <span class="chev">▾</span></button>
+      <div class="ex-content"><div class="ex-inner">Flywheel I=2 kg·m², ω=10 rad/s → rotational KE = ½Iω² = <b>100J</b>.</div></div>
+    </div>
+    <div class="card">
+      <h3>Moment of Inertia (common shapes)</h3>
+      <div class="f">Solid sphere: \(I=\tfrac25mr^2\)</div>
+      <div class="f">Solid cylinder: \(I=\tfrac12mr^2\)</div>
+      <div class="f">Rod, centre: \(I=\tfrac{1}{12}ml^2\) &nbsp; Rod, end: \(I=\tfrac13ml^2\)</div>
+      <button class="ex-toggle" onclick="toggleEx(this)">Example <span class="chev">▾</span></button>
+      <div class="ex-content"><div class="ex-inner">Solid sphere m=2kg, r=0.1m → I = 2/5×2×0.01 = <b>8×10⁻³ kg·m²</b>.</div></div>
+    </div>
+    <div class="card">
+      <h3>Circular Motion</h3>
+      <div class="f">\(v=r\omega \quad \omega=2\pi f=\dfrac{2\pi}{T}\)</div>
+      <div class="f">\(a=\omega^2r=\dfrac{v^2}{r} \quad F=m\omega^2r=\dfrac{mv^2}{r}\)</div>
+      <button class="ex-toggle" onclick="toggleEx(this)">Example <span class="chev">▾</span></button>
+      <div class="ex-content"><div class="ex-inner">Car m=800kg rounds a bend r=50m at v=15m/s → centripetal force = mv²/r = <b>3600N</b> (supplied by friction).</div></div>
+    </div>
+    <div class="card">
+      <h3>Centre of Gravity</h3>
+      <div class="note">Rectangle: intersection of diagonals. Circle/sphere/cylinder: centre. Triangle/cone: centroid, at h/3 from the base.</div>
+      <button class="ex-toggle" onclick="toggleEx(this)">Example <span class="chev">▾</span></button>
+      <div class="ex-content"><div class="ex-inner">A triangular sign hangs freely from a point directly above its centroid (h/3 from the base) — that's why it hangs level.</div></div>
+    </div>
+    <div class="card">
+      <h3>Fluids</h3>
+      <div class="f">Upthrust (Archimedes): \(U=\rho Vg\)</div>
+      <div class="f">Continuity: \(A_1V_1=A_2V_2\)</div>
+      <div class="f">Bernoulli: \(P+\tfrac12\rho V^2+\rho gh=\text{const}\)</div>
+      <button class="ex-toggle" onclick="toggleEx(this)">Example <span class="chev">▾</span></button>
+      <div class="ex-content"><div class="ex-inner">Object V=0.002m³ fully submerged in water → U=ρVg=<b>19.6N</b>. Pipe narrows A₁=4cm²→A₂=1cm², V₁=2m/s → V₂=<b>8m/s</b> (continuity).</div></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  Compiled from your revision notes for fast recall — this is a formula reference, not a substitute for working through past papers. Good luck with the A/Ls! 🔬
+</footer>
+
+<div class="fab-row">
+  <button class="fab secondary" id="allExBtn" onclick="toggleAllExamples()">Show all examples</button>
+  <button class="fab" onclick="window.print()">Save as PDF / Print</button>
+</div>
+
+<script>
+  function toggleEx(btn){
+    const content = btn.nextElementSibling;
+    const isOpen = content.classList.toggle('open');
+    content.style.maxHeight = isOpen ? content.scrollHeight + 'px' : null;
+    btn.classList.toggle('open', isOpen);
+  }
+
+  function toggleAllExamples(){
+    const contents = document.querySelectorAll('.ex-content');
+    const anyClosed = Array.from(contents).some(c => !c.classList.contains('open'));
+    contents.forEach(c => {
+      const btn = c.previousElementSibling;
+      if(anyClosed){
+        c.classList.add('open'); c.style.maxHeight = c.scrollHeight + 'px'; btn.classList.add('open');
+      } else {
+        c.classList.remove('open'); c.style.maxHeight = null; btn.classList.remove('open');
+      }
+    });
+    document.getElementById('allExBtn').textContent = anyClosed ? 'Hide all examples' : 'Show all examples';
+  }
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // scroll-reveal for each topic section
+  const revealEls = document.querySelectorAll('section.topic.reveal');
+  if(reduceMotion){
+    revealEls.forEach(el => el.classList.add('visible'));
+  } else {
+    const ro = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('visible');
+          ro.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => ro.observe(el));
+  }
+
+  // scrollspy nav highlighting
+  const navLinks = document.querySelectorAll('nav.toc a');
+  const spy = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        navLinks.forEach(a => a.classList.remove('active'));
+        const link = document.querySelector('nav.toc a[href="#' + entry.target.id + '"]');
+        if(link){
+          link.classList.add('active');
+          link.scrollIntoView({ inline: 'center', block: 'nearest', behavior: reduceMotion ? 'auto' : 'smooth' });
+        }
+      }
+    });
+  }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+  document.querySelectorAll('section.topic').forEach(s => spy.observe(s));
+</script>
+
+</body>
+</html>
